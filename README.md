@@ -95,3 +95,15 @@ Include screenshots or GIFs showing conversation flow between the user and Aliya
 🧑‍💻 Author
 
 Pugal B – [LinkedIn](https://tin.al/Linkedin-Pugal) | [GitHub](https://github.com/pugalbalasundaram)
+
+## Architecture
+
+```mermaid
+flowchart LR
+  User --> UI[Web / voice interface]
+  UI --> Flask[Flask application]
+  Flask --> NLP[NLP intent + entity processing]
+  NLP --> Model[Deep-learning response model]
+  Model --> Flask
+  Flask --> DB[(SQLite / MongoDB)]
+```
