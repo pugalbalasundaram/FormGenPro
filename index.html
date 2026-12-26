@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FormGenPro — Describe it. Get a working form.</title>
+<meta name="description" content="FormGenPro turns a sentence into a working form: prompt-to-form generation, visual builder, live preview, submissions and export. Optional Gemini.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-view="home">
+<header class="topbar">
+  <a class="brand" href="#" id="brandHome" aria-label="FormGenPro home">
+    <img src="assets/logo.svg" alt="" class="brand-logo">
+    <span class="wordmark">FormGen<em>Pro</em></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Workspace">
+    <button data-view="home" class="active">Home</button>
+    <button data-view="builder">Builder</button>
+    <button data-view="preview">Preview</button>
+    <button data-view="templates">Templates</button>
+    <button data-view="submissions">Submissions</button>
+    <button data-view="library">Library</button>
+    <button data-view="settings">Settings</button>
+  </nav>
+  <div class="top-actions">
+    <span class="mode-pill" id="modePill">Demo Mode</span>
+    <button class="btn primary" id="saveTopBtn">Save form</button>
+  </div>
+</header>
+
+<main class="main">
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">PROMPT → FORM STUDIO</p>
+        <h1>Describe it.<br>Get a <span>working form.</span></h1>
+        <p class="lede">Type one sentence. FormGenPro builds the fields, validation and layout — then you edit, preview, collect submissions and export. No code, no setup.</p>
+        <div class="hero-prompt">
+          <input id="heroPrompt" type="text" placeholder="Job application with name, email, resume upload, experience, skills" aria-label="Describe your form">
+          <button class="btn primary big" id="heroGenerate">Generate form</button>
+        </div>
+        <div class="chip-row" id="exampleChips"></div>
+        <div class="hero-stats">
+          <div><strong id="statFields">8</strong><span>fields ready</span></div>
+          <div><strong id="statTime">~1.5 min</strong><span>to complete</span></div>
+          <div><strong id="statSubs">0</strong><span>submissions</span></div>
+        </div>
+      </div>
+      <div class="hero-stage" aria-hidden="true">
+        <div class="card-stack" id="cardStack">
+          <div class="stack-card back2"></div>
+          <div class="stack-card back1"></div>
+          <div class="stack-card front">
+            <div class="sc-head"><span class="sc-dot"></span><strong id="scTitle">Job Application</strong></div>
+            <div id="scFields"></div>
+            <div class="sc-btn">Submit</div>
+          </div>
+          <span class="fly-chip c1">email ✓</span>
+          <span class="fly-chip c2">resume upload</span>
+          <span class="fly-chip c3">rating ★★★★★</span>
+          <span class="fly-chip c4">required *</span>
+        </div>
+      </div>
+    </div>
+    <h2 class="section-title">Start from a template</h2>
+    <div class="template-grid" id="homeTemplates"></div>
+  </section>
+
+  <!-- BUILDER -->
+  <section class="view" id="view-builder">
+    <div class="builder">
+      <aside class="rail">
+        <h3>Prompt</h3>
+        <textarea id="promptInput" rows="4" placeholder="Event registration with name, email, session, attendees, meal preference"></textarea>
+        <button class="btn primary block" id="generateBtn">Generate from prompt</button>
+        <p class="hint" id="genHint">Demo parser works offline. Add a Gemini key in Settings for smarter generation.</p>
+        <h3>Add field</h3>
+        <div class="add-grid" id="addGrid"></div>
+        <h3>Form</h3>
+        <label class="mini">Title<input id="formTitle" type="text"></label>
+        <label class="mini">Description<textarea id="formDesc" rows="2"></textarea></label>
+        <label class="check"><input type="checkbox" id="multiStep"> Multi-step preview</label>
+        <div class="analytics" id="analytics"></div>
+      </aside>
+      <div class="canvas">
+        <div class="canvas-head"><h2 id="canvasTitle">Form</h2><span id="canvasMeta"></span></div>
+        <div id="fieldList"></div>
+        <p class="empty" id="fieldEmpty" hidden>No fields yet — generate from a prompt or add one.</p>
+      </div>
+      <aside class="inspector" id="inspector">
+        <h3>Inspector</h3>
+        <p class="hint" id="inspectorEmpty">Select a field on the canvas to edit it.</p>
+        <div id="inspectorBody" hidden>
+          <label class="mini">Label<input id="insLabel" type="text"></label>
+          <label class="mini">Type<select id="insType"></select></label>
+          <label class="mini">Placeholder<input id="insPlaceholder" type="text"></label>
+          <label class="mini">Section<input id="insSection" type="text" placeholder="e.g. About you"></label>
+          <label class="mini" id="insOptionsWrap">Options (one per line)<textarea id="insOptions" rows="4"></textarea></label>
+          <label class="check"><input type="checkbox" id="insRequired"> Required</label>
+          <div class="row-btns">
+            <button class="btn ghost" id="insDuplicate">Duplicate</button>
+            <button class="btn danger" id="insDelete">Delete</button>
+          </div>
+        </div>
+        <h3>Export</h3>
+        <div class="row-btns">
+          <button class="btn ghost" id="copyHtml">Copy HTML</button>
+          <button class="btn ghost" id="copyJson">Copy JSON</button>
+        </div>
+        <textarea id="exportBox" rows="7" readonly aria-label="Export output"></textarea>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PREVIEW -->
+  <section class="view" id="view-preview">
+    <div class="preview-wrap">
+      <div class="preview-bar">
+        <div><h2 id="previewTitle">Preview</h2><p id="previewDesc"></p></div>
+        <label class="check"><input type="checkbox" id="previewMulti"> Multi-step</label>
+      </div>
+      <div class="progress"><div id="progressFill"></div></div>
+      <p class="progress-label" id="progressLabel"></p>
+      <form id="previewForm" novalidate></form>
+      <div class="preview-actions">
+        <button class="btn ghost" id="prevStep" hidden>Back</button>
+        <button class="btn primary" id="nextStep" hidden>Next</button>
+        <button class="btn primary big" id="submitPreview">Submit form</button>
+      </div>
+      <p class="success" id="submitSuccess" hidden>✓ Submitted — saved to Submissions.</p>
+    </div>
+  </section>
+
+  <!-- TEMPLATES -->
+  <section class="view" id="view-templates">
+    <h2 class="section-title">Templates gallery</h2>
+    <p class="lede small">One click loads a complete, editable form into the builder.</p>
+    <div class="template-grid" id="templateGrid"></div>
+  </section>
+
+  <!-- SUBMISSIONS -->
+  <section class="view" id="view-submissions">
+    <div class="preview-bar">
+      <div><h2>Submissions</h2><p id="subsMeta"></p></div>
+      <div class="row-btns">
+        <button class="btn ghost" id="exportCsv">Export CSV</button>
+        <button class="btn ghost" id="exportJsonSubs">Export JSON</button>
+        <button class="btn danger" id="clearSubs">Clear</button>
+      </div>
+    </div>
+    <div class="subs-chart" id="subsChart"></div>
+    <div class="table-wrap"><table id="subsTable"></table></div>
+    <p class="empty" id="subsEmpty">No submissions yet — fill the Preview form and submit.</p>
+  </section>
+
+  <!-- LIBRARY -->
+  <section class="view" id="view-library">
+    <h2 class="section-title">Saved forms</h2>
+    <p class="lede small">Stored in this browser (localStorage). Load, duplicate or delete.</p>
+    <div class="template-grid" id="libraryGrid"></div>
+    <p class="empty" id="libraryEmpty">Nothing saved yet — hit “Save form”.</p>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="view-settings">
+    <div class="settings-card">
+      <h2>Settings</h2>
+      <h3>Google Gemini (optional)</h3>
+      <p class="hint">With your own key, prompt generation uses Gemini for smarter fields. The key stays in this browser's localStorage and is sent only to Google. Without a key, the offline Demo parser is used and labelled.</p>
+      <label class="mini">Gemini API key<input id="geminiKey" type="password" placeholder="Paste key (stored locally only)" autocomplete="off"></label>
+      <label class="mini">Model<select id="geminiModel">
+        <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+        <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+      </select></label>
+      <div class="row-btns">
+        <button class="btn primary" id="saveKey">Save key</button>
+        <button class="btn ghost" id="clearKey">Remove key</button>
+      </div>
+      <p class="hint" id="keyStatus"></p>
+      <h3>Data</h3>
+      <p class="hint">Forms and submissions live in localStorage on this device. Export CSV/JSON for backup. Nothing is uploaded by FormGenPro itself.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="Workspace mobile">
+  <button data-view="home" class="active">◎<span>Home</span></button>
+  <button data-view="builder">▦<span>Build</span></button>
+  <button data-view="preview">▶<span>Preview</span></button>
+  <button data-view="templates">⬡<span>Templates</span></button>
+  <button data-view="submissions">▤<span>Subs</span></button>
+  <button data-view="settings">⚙<span>More</span></button>
+</nav>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

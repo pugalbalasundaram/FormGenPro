@@ -1,109 +1,123 @@
-Aliya: Intelligent Conversational Chatbot System
-📌 Project Overview
+# FormGenPro
 
-This project presents Aliya, an AI-powered intelligent chatbot system designed to simulate human-like conversations and provide context-aware responses across multiple domains. Built using Natural Language Processing (NLP) and Deep Learning, Aliya can understand user queries, process intent, and generate meaningful responses in real-time. The chatbot aims to enhance digital interaction by delivering instant support, information retrieval, and adaptive learning based on user behavior.
+<img src="assets/banner.svg" alt="FormGenPro — Describe it. Get a working form." width="100%"/>
 
-🎯 Key Features
+[![Tests](https://img.shields.io/badge/tests-12%20passing-315bff)](#tests)
+[![Vanilla JS](https://img.shields.io/badge/vanilla-JS-0a0c14)](#tech-stack)
+[![No build step](https://img.shields.io/badge/build-none-315bff)](#run-it)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0a0c14)](LICENSE)
 
-💬 Context-Aware Conversations – Understands user intent and maintains dialogue context across sessions.
+**Describe it. Get a working form.** FormGenPro turns one sentence into a complete, validated web form — then lets you edit it visually, preview it live, collect submissions and export it anywhere.
 
-🧠 NLP-Powered Understanding – Utilizes advanced NLP models for accurate query comprehension.
+> "Job application with name, email, resume upload, experience, skills" → a working form in seconds.
 
-⚡ Real-Time Response Generation – Produces dynamic responses using deep learning models.
+## The problem
 
-🌐 Multi-Domain Support – Handles general queries, FAQs, and domain-specific assistance.
+Building a form means writing the same fields, labels, validation and layout again and again — for every application, registration, survey and ticket. FormGenPro removes that repetition: describe the form in plain language, get a sensible working version instantly, and refine it in a visual builder.
 
-🔄 Continuous Learning – Improves accuracy over time through user interaction data.
+## Features
 
-🗣️ Speech Integration (Optional) – Supports voice-based input and output for natural communication.
+- **Prompt-to-form** — a rule-based NLP parser maps your description to typed fields (text, email, phone, number, date, select, radio, checkbox, textarea, file, rating) with labels, required flags, placeholders and options. Works fully offline in **Demo Mode**.
+- **Optional Gemini** — bring your own Google Gemini API key (Settings) for smarter generation. The key stays in your browser's localStorage and is sent only to Google; failures fall back to the Demo parser, clearly labelled.
+- **Visual builder** — three-pane studio (prompt rail · canvas · inspector): add, remove, duplicate, drag or arrow-reorder fields; edit label, type, required, placeholder, options and section.
+- **Live preview** — fillable form with real validation (required, email, phone, number, rating, date), progress bar, and multi-step mode grouped by section.
+- **Templates gallery** — job application, event registration, feedback, lead capture, survey, support ticket. One click to load.
+- **Submissions** — submit the preview and responses are stored locally, shown in a table with a 7-day chart, exportable as CSV or JSON.
+- **Export** — copy a standalone HTML form snippet or a JSON schema.
+- **Analytics mini** — field count, required count, completion-time estimate, submission count.
+- **Saved forms library** — save, reopen, duplicate and delete forms (localStorage).
 
-🧠 Technologies Used
+## Screenshots
 
-Python
-
-TensorFlow / PyTorch – for deep learning-based response generation
-
-NLTK / SpaCy – for natural language processing and intent recognition
-
-Flask – for web-based chatbot interface
-
-SQLite / MongoDB – for user interaction data storage
-
-HTML / CSS / JavaScript – for frontend design
-
-🔍 How It Works
-
-Training Phase
-
-Chatbot is trained with an intent-based dataset containing sample user queries and responses.
-
-NLP pipeline processes and vectorizes text using tokenization and embedding techniques.
-
-Deep learning model (Seq2Seq / Transformer) learns to map user queries to appropriate responses.
-
-Interaction Phase
-
-User inputs a message via text or voice interface.
-
-The system processes the input to identify intent and entities.
-
-Aliya retrieves or generates an appropriate response in real-time.
-
-User feedback and new data are stored to improve future interactions.
-
-🛠️ Setup Instructions
-
-Clone the repository:
-
-git clone https://github.com/yourusername/aliya-chatbot.git
-cd aliya-chatbot
-
-
-Install dependencies:
-
-pip install -r requirements.txt
-
-
-Add your training dataset to the /data folder.
-
-Train the chatbot model:
-
-python train_bot.py
-
-
-Run the chatbot interface:
-
-python app.py
-
-📂 Folder Structure
-aliya-chatbot/
-│
-├── data/                  # Training and intent dataset
-├── models/                # Trained NLP and DL models
-├── static/                # CSS, JS, and UI assets
-├── templates/             # HTML templates for chatbot UI
-├── train_bot.py           # Training script
-├── app.py                 # Main chatbot interface
-├── utils.py               # Helper functions
-└── README.md              # Project documentation
-
-💡 Demo (Optional)
-
-Include screenshots or GIFs showing conversation flow between the user and Aliya.
-
-
-🧑‍💻 Author
-
-Pugal B – [LinkedIn](https://tin.al/Linkedin-Pugal) | [GitHub](https://github.com/pugalbalasundaram)
+| Home | Builder |
+|---|---|
+| ![Home](screenshots/home.png) | ![Builder](screenshots/builder.png) |
+| **Preview** | **Templates** |
+| ![Preview](screenshots/preview.png) | ![Templates](screenshots/templates.png) |
+| **Submissions** | **Mobile** |
+| ![Submissions](screenshots/submissions.png) | ![Mobile](screenshots/mobile.png) |
 
 ## Architecture
 
 ```mermaid
-flowchart LR
-  User --> UI[Web / voice interface]
-  UI --> Flask[Flask application]
-  Flask --> NLP[NLP intent + entity processing]
-  NLP --> Model[Deep-learning response model]
-  Model --> Flask
-  Flask --> DB[(SQLite / MongoDB)]
+flowchart TD
+    U["👤 User<br/>one-sentence prompt"] --> P["▦ Prompt Parser<br/>intent + field rules, offline"]
+    U -.->|"optional BYO key"| G["✨ Google Gemini<br/>smarter generation"]
+    P --> F["⬢ Form Model<br/>typed fields, sections, validation rules"]
+    G --> F
+    T["◉ Templates<br/>6 ready forms"] --> F
+    F --> B["◎ Visual Builder<br/>rail · canvas · inspector"]
+    B --> F
+    F --> V["▶ Live Preview<br/>validation · progress · multi-step"]
+    V --> S["▤ Submissions<br/>localStorage · CSV / JSON export"]
+    F --> E["⬆ Export<br/>standalone HTML · JSON schema"]
+    F --> L["▣ Library<br/>saved forms, localStorage"]
 ```
+
+**How it flows:** a prompt (or template) becomes a typed form model. The builder edits that model; the preview renders and validates it; submissions and saved forms persist locally. Gemini, when a key is provided, only replaces the parsing step — everything else is identical.
+
+## Tech stack
+
+- Vanilla JavaScript (no framework, no build step), semantic HTML, modern CSS (3D card stack, pointer tilt, reduced-motion aware)
+- Poppins typography; light theme, strict dual-colour system — off-white `#f4f6ff`, ink `#0d1120`, cobalt `#315bff`
+- `js/core.js` — pure parser/validation/export logic, shared by the app and the Node test suite
+- Optional Google Gemini API (bring your own key)
+
+## Run it
+
+Open `index.html` in any modern browser, or serve the folder:
+
+```bash
+python3 -m http.server 8000
+# then visit http://localhost:8000
+```
+
+Deep links work too: `index.html?view=builder`, `?view=preview`, `?view=templates`.
+
+## Gemini key (optional)
+
+1. Get a key from Google AI Studio.
+2. In FormGenPro, open **Settings**, paste the key, save.
+3. Generation now uses Gemini; remove the key any time to return to Demo Mode.
+
+The key is stored only in your browser's localStorage and sent only to Google's API. Never commit a key to this repo.
+
+## Data honesty
+
+- Demo Mode parsing is deterministic rule-based NLP — no AI model, no network.
+- Forms, submissions and the optional key live in **localStorage on your device**. There is no backend and no account; clearing browser data clears them. Export CSV/JSON for backup.
+- File fields record the chosen file's name in submissions; file contents are not uploaded anywhere.
+
+## Tests
+
+```bash
+node --test
+```
+
+12 tests covering prompt parsing, templates, validation, HTML/JSON export, CSV quoting and completion estimates.
+
+## Project structure
+
+```
+FormGenPro/
+├── index.html          # app shell: home, builder, preview, templates, submissions, library, settings
+├── css/styles.css      # dual-colour light studio, 3D card stack, responsive + mobile nav
+├── js/core.js          # pure logic: parser, templates, validation, export (browser + Node)
+├── js/app.js           # UI wiring, Gemini client, localStorage
+├── assets/             # logo.svg, favicon.svg, banner.svg
+├── screenshots/        # README screenshots
+└── tests/core.test.js  # node --test suite
+```
+
+## Roadmap
+
+- Shareable form links with hosted submissions (optional backend)
+- Conditional logic (show field X when Y is chosen)
+- More field types: signature, payment, address autocomplete
+- Theme presets within the dual-colour system
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+Built by **Pugal B** · [GitHub](https://github.com/pugalbalasundaram)
